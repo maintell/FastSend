@@ -3,8 +3,8 @@ name: Stale Issue Management
 
 on:
   schedule:
-    # Run at 16:00 UTC every 3 days (corresponds to 00:00 Beijing time)
-    - cron: '0 16 */3 * *'
+    # Run at 16:00 UTC every 14 days (corresponds to 00:00 CST)
+    - cron: '0 16 */14 * *'
   # Allow manual triggering
   workflow_dispatch:
 
@@ -19,20 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Close stale Issues and PRs
-        uses: actions/stale@v9.1.0
+        uses: actions/stale@v10.2.0
         with:
           # Issues / PRs inactive for 30 days will be marked as stale
-          days-before-stale: 30
+          days-before-stale: 14
           # Stale Issues / PRs will be closed after 14 days
-          days-before-close: 14
+          days-before-close: 7
           stale-issue-message: |
             > [!WARNING]
             >
-            > 您的 Issue 已经过期，我们将在 14 天后以「无计划」为由自动关闭。
+            > 您的 Issue 已经过期，我们将在 7 天后以「无计划」为由自动关闭。
           stale-pr-message: |
             > [!WARNING]
             >
-            > 您的 PR 已经过期，我们将在 14 天后自动将其拒绝并关闭。
+            > 您的 PR 已经过期，我们将在 7 天后自动将其拒绝并关闭。
           close-issue-message: |
             > [!CAUTION]
             >

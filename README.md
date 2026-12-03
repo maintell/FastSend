@@ -1,7 +1,7 @@
 <h1 align="center">FastSend 文件快传 🚀</h1>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.6.0-blue.svg?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-0.7.3-blue.svg?style=flat-square" />
   <a href="#" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" />
   </a>
@@ -30,9 +30,21 @@ FastSend 是一个基于 WebRTC 技术的点对点文件传输工具，支持快
 
 - WebRTC
 - Vue.js
-- Nuxt3
+- Nuxt 4
+- Pinia
 - TypeScript
 - Modern File System API
+
+## 🗂️ 目录结构
+
+项目已按 Nuxt 4 默认约定迁移为 `app/` 目录结构：
+
+- `app/`：前端应用层源码，包括页面、组件、stores、composables、utils、全局样式与 `app.vue`
+- `server/`：Nitro 服务端接口与 WebSocket 信令逻辑
+- `public/`：静态资源与 PWA 相关文件
+- `presets/`：PrimeVue 主题预设
+
+这样可以更清晰地分离前端应用层与服务端上下文，也更符合 Nuxt 4 的默认扫描方式。
 
 ## 📦 安装与构建
 
@@ -53,14 +65,14 @@ node .output/server/index.mjs
 
 > [!IMPORTANT]
 > 目录传输和同步需要 `HTTPS` 以及浏览器支持，一般新版本的桌面浏览器都支持
-> 
+>
 > 本项目自身的 HTTPS 配置方式（测试环境）请参考：
-> 
+>
 > - [置顶 Issue](https://github.com/ShouChenICU/FastSend/issues/9#issuecomment-2562353775)
 > - [Nuxt 部署教程（英文）](https://nuxt.com/docs/4.x/getting-started/deployment#entry-point)
-> 
+>
 > FastSend 不建议直接以 HTTPS 形式进行生产环境部署，而应当位于反向代理服务器之后，请参考：
-> 
+>
 > - [Nginx](https://nginx.org/en/docs/http/configuring_https_servers.html)
 > - [Apache httpd](https://httpd.apache.org/docs/current/ssl/)
 > - [Caddy](https://caddyserver.com/docs/quick-starts/https)
@@ -71,7 +83,7 @@ node .output/server/index.mjs
 ### 使用 Docker Hub 发行版
 
 ```bash
-docker run -d --name fastsend -p 3000:3000 shouchenicu/fastsend:0.6.0
+docker run -d --name fastsend -p 3000:3000 shouchenicu/fastsend:latest
 ```
 
 > [!CAUTION]
@@ -126,13 +138,3 @@ docker-compose up -d
 ## ⭐ 支持项目
 
 如果这个项目对你有帮助，欢迎给一个 star 支持一下！
-
----
-
-<a href="https://star-history.com/#ShouChenICU/Fastsend&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ShouChenICU/Fastsend&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ShouChenICU/Fastsend&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ShouChenICU/Fastsend&type=Date" />
- </picture>
-</a>
